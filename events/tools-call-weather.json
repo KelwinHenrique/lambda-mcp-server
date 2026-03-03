@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /mcp",
+  "rawPath": "/mcp",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/mcp"
+    }
+  },
+  "body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"weather_forecast\",\"arguments\":{\"latitude\":40.7128,\"longitude\":-74.0060,\"days\":3}}}",
+  "isBase64Encoded": false
+}

@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /mcp",
+  "rawPath": "/mcp",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/mcp"
+    }
+  },
+  "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{}}",
+  "isBase64Encoded": false
+}

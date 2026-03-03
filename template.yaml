@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: MCP-style function server on AWS Lambda using TypeScript and AWS SAM
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 15
+    MemorySize: 256
+    Tracing: Active
+
+Resources:
+  McpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src/handler.handler
+      Description: Handles MCP JSON-RPC methods for tool listing and tool execution
+      Environment:
+        Variables:
+          MCP_SERVER_NAME: lambda-mcp-server
+          MCP_SERVER_VERSION: 1.0.0
+      Events:
+        McpEndpoint:
+          Type: HttpApi
+          Properties:
+            Path: /mcp
+            Method: POST
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        EntryPoints:
+          - src/handler.ts
+        Target: es2020
+        Minify: false
+        Sourcemap: true
+
+Outputs:
+  McpApiUrl:
+    Description: HTTP API endpoint for MCP requests
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/mcp"
+
+  McpFunctionArn:
+    Description: Lambda function ARN
+    Value: !GetAtt McpFunction.Arn
